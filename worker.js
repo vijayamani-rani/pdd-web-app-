@@ -369,34 +369,148 @@ const page = String.raw`<!doctype html>
 
     .swap button { margin-left: 5px; font-size: 12px; }
 
-    .success {
+    .card-shell.dashboard-mode { width: min(960px, 96vw); }
+    .card-shell.dashboard-mode .card { min-height: 670px; }
+    .dashboard {
       flex: 1;
       display: none;
-      flex-direction: column;
-      justify-content: center;
-      text-align: center;
+      grid-template-columns: 190px 1fr;
+      gap: 32px;
     }
-
-    .success.visible { display: flex; }
-    .success-icon {
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 25px;
+    .dashboard.visible { display: grid; }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255,255,255,.035);
+    }
+    .user-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 3px 19px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .mini-avatar, .profile-avatar {
       display: grid;
       place-items: center;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 27px;
-      background: linear-gradient(145deg, rgba(168,120,255,.45), rgba(111,231,237,.18));
-      box-shadow: 0 20px 50px rgba(70,40,130,.35), inset 0 1px 1px rgba(255,255,255,.35);
-      font-size: 28px;
-      transform: rotate(6deg);
+      flex: 0 0 auto;
+      border: 1px solid rgba(255,255,255,.22);
+      color: white;
+      background: linear-gradient(145deg, #a878ff, #326f86);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.4);
+      font-weight: 700;
     }
-
-    .success p {
-      margin: 12px 0 33px;
-      color: var(--muted);
-      font-size: 14px;
+    .mini-avatar { width: 34px; height: 34px; border-radius: 11px; font-size: 12px; }
+    .user-mini strong, .user-mini small { display: block; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .user-mini strong { font-size: 12px; }
+    .user-mini small { margin-top: 2px; color: var(--muted); font-size: 9px; }
+    .nav-list { display: grid; gap: 7px; }
+    .nav-button, .signout {
+      width: 100%;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 12px;
+      color: #9690a5;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: left;
+      transition: .2s;
     }
+    .nav-button svg, .signout svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+    .nav-button:hover, .nav-button.active { color: white; background: rgba(168,120,255,.13); }
+    .nav-button.active { box-shadow: inset 0 0 0 1px rgba(168,120,255,.18); }
+    .signout { margin-top: auto; color: #b68fa8; }
+    .signout:hover { color: #ffc0df; background: rgba(255,120,190,.08); }
+    .content { min-width: 0; }
+    .dashboard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .dashboard-top h2 { margin: 0; font: 600 27px "Manrope",sans-serif; letter-spacing: -.035em; }
+    .dashboard-top p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .languages {
+      display: flex;
+      gap: 6px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(255,255,255,.035);
+    }
+    .lang {
+      height: 32px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 9px;
+      color: #8e899d;
+      background: transparent;
+      font-size: 10px;
+      transition: .2s;
+    }
+    .lang:hover, .lang.active { color: white; background: rgba(255,255,255,.08); }
+    .pane { display: none; animation: pane-in .28s ease both; }
+    .pane.active { display: block; }
+    .hero-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 27px;
+      margin-bottom: 17px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 23px;
+      background: linear-gradient(120deg, rgba(168,120,255,.18), rgba(111,231,237,.07));
+    }
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      right: -55px;
+      top: -70px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 45% 55% 65% 35%;
+      background: linear-gradient(145deg, rgba(111,231,237,.18), rgba(168,120,255,.22));
+      transform: rotate(24deg);
+    }
+    .hero-panel .eyebrow { margin-bottom: 8px; }
+    .hero-panel h3 { position: relative; z-index: 1; max-width: 390px; margin: 0; font: 600 26px/1.2 "Manrope",sans-serif; letter-spacing: -.035em; }
+    .hero-panel p { position: relative; z-index: 1; max-width: 410px; margin: 10px 0 0; color: #aaa5b6; font-size: 11px; line-height: 1.6; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .stat, .history-item, .profile-card {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.033);
+    }
+    .stat { padding: 18px; border-radius: 17px; }
+    .stat span { display: block; color: #8f899d; font-size: 9px; text-transform: uppercase; letter-spacing: .09em; }
+    .stat strong { display: block; margin-top: 7px; font: 600 21px "Manrope",sans-serif; }
+    .history-list { display: grid; gap: 10px; }
+    .history-item { display: flex; align-items: center; gap: 13px; padding: 14px; border-radius: 15px; }
+    .history-icon { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 11px; background: rgba(168,120,255,.12); color: #c3a8f5; font-size: 14px; }
+    .history-item div { min-width: 0; }
+    .history-item strong, .history-item small { display: block; }
+    .history-item strong { font-size: 11px; }
+    .history-item small { margin-top: 3px; color: var(--muted); font-size: 9px; }
+    .history-item time { margin-left: auto; color: #777181; font-size: 9px; }
+    .profile-card { display: flex; align-items: center; gap: 20px; padding: 24px; border-radius: 20px; }
+    .profile-avatar { width: 70px; height: 70px; border-radius: 23px; font-size: 23px; }
+    .profile-card h3 { margin: 0; font: 600 20px "Manrope",sans-serif; }
+    .profile-card p { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+    .profile-details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .detail { padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.025); }
+    .detail span, .detail strong { display: block; }
+    .detail span { color: #817b8d; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+    .detail strong { margin-top: 6px; font-size: 11px; }
+    @keyframes pane-in { from { opacity: 0; transform: translateY(6px); } }
 
     .hidden { display: none !important; }
 
@@ -417,6 +531,20 @@ const page = String.raw`<!doctype html>
       .intro { margin-bottom: 24px; }
       .crystal.one { left: -80px; top: 8%; }
       .crystal.two { right: -55px; bottom: 5%; }
+      .card-shell.dashboard-mode { width: 96vw; }
+      .card-shell.dashboard-mode .card { padding: 20px; min-height: calc(100svh - 36px); }
+      .dashboard { grid-template-columns: 1fr; gap: 17px; }
+      .sidebar { padding: 9px; }
+      .user-mini { display: none; }
+      .nav-list { grid-template-columns: repeat(3,1fr); }
+      .nav-button { justify-content: center; padding: 0 7px; }
+      .signout { justify-content: center; margin-top: 8px; }
+      .dashboard-top { display: block; margin-bottom: 20px; }
+      .languages { margin-top: 15px; width: fit-content; }
+      .stats { grid-template-columns: 1fr; }
+      .hero-panel { padding: 22px; }
+      .hero-panel h3 { font-size: 22px; max-width: 260px; }
+      .profile-details { grid-template-columns: 1fr; }
     }
 
     @media (max-height: 720px) and (min-width: 541px) {
@@ -487,12 +615,74 @@ const page = String.raw`<!doctype html>
           </form>
         </div>
 
-        <div id="success" class="success">
-          <div class="success-icon">✓</div>
-          <p class="eyebrow">Access granted</p>
-          <h1 id="welcome">Welcome!</h1>
-          <p>You’re signed in and your private space is ready.</p>
-          <button id="logout" class="submit">Sign out</button>
+        <div id="dashboard" class="dashboard">
+          <aside class="sidebar">
+            <div class="user-mini">
+              <span id="miniAvatar" class="mini-avatar">R</span>
+              <div><strong id="miniName">Rahul</strong><small id="miniEmail">you@example.com</small></div>
+            </div>
+            <nav class="nav-list">
+              <button class="nav-button active" data-pane="home">
+                <svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10M9 21v-7h6v7"/></svg>
+                <span id="navHome">Home</span>
+              </button>
+              <button class="nav-button" data-pane="history">
+                <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+                <span id="navHistory">History</span>
+              </button>
+              <button class="nav-button" data-pane="profile">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+                <span id="navProfile">Profile</span>
+              </button>
+            </nav>
+            <button id="logout" class="signout">
+              <svg viewBox="0 0 24 24"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/></svg>
+              <span id="signOut">Sign out</span>
+            </button>
+          </aside>
+
+          <section class="content">
+            <div class="dashboard-top">
+              <div><h2 id="pageTitle">Home</h2><p id="pageSub">Your personal space at a glance.</p></div>
+              <div class="languages" aria-label="Choose language">
+                <button class="lang active" data-lang="en">🇺🇸 English</button>
+                <button class="lang" data-lang="ja">🇯🇵 日本語</button>
+                <button class="lang" data-lang="hi">🇮🇳 हिन्दी</button>
+              </div>
+            </div>
+
+            <div id="homePane" class="pane active">
+              <div class="hero-panel">
+                <p id="homeEyebrow" class="eyebrow">Welcome home</p>
+                <h3 id="homeWelcome">Good to see you, Rahul.</h3>
+                <p id="homeCopy">Everything you need is gathered into one calm, private space.</p>
+              </div>
+              <div class="stats">
+                <div class="stat"><span id="statSessions">Sessions</span><strong>12</strong></div>
+                <div class="stat"><span id="statActive">Active days</span><strong>08</strong></div>
+                <div class="stat"><span id="statSecurity">Security</span><strong id="protected">Protected</strong></div>
+              </div>
+            </div>
+
+            <div id="historyPane" class="pane">
+              <div class="history-list">
+                <article class="history-item"><span class="history-icon">✓</span><div><strong id="historyLogin">Successful login</strong><small id="historyLoginSub">Chrome on Windows</small></div><time id="historyNow">Just now</time></article>
+                <article class="history-item"><span class="history-icon">↗</span><div><strong id="historyProfile">Profile viewed</strong><small id="historyProfileSub">Account information</small></div><time id="historyYesterday">Yesterday</time></article>
+                <article class="history-item"><span class="history-icon">⌘</span><div><strong id="historyCreated">Account created</strong><small id="historyCreatedSub">Welcome to Shrunh</small></div><time>Jul 28</time></article>
+              </div>
+            </div>
+
+            <div id="profilePane" class="pane">
+              <div class="profile-card">
+                <span id="profileAvatar" class="profile-avatar">R</span>
+                <div><h3 id="profileName">Rahul</h3><p id="profileEmail">you@example.com</p></div>
+              </div>
+              <div class="profile-details">
+                <div class="detail"><span id="profileStatusLabel">Account status</span><strong id="profileStatus">Active & protected</strong></div>
+                <div class="detail"><span id="profileLanguageLabel">Language</span><strong id="profileLanguage">English (US)</strong></div>
+              </div>
+            </div>
+          </section>
         </div>
 
         <p id="swap" class="swap">New to Shrunh? <button type="button">Create an account</button></p>
@@ -504,13 +694,14 @@ const page = String.raw`<!doctype html>
     (() => {
       let view = "login";
       let saved = JSON.parse(localStorage.getItem("shrunh-user") || "null");
+      let language = "en";
       const $ = (id) => document.getElementById(id);
       const ui = {
-        auth: $("auth"), success: $("success"), eyebrow: $("eyebrow"), title: $("title"),
+        auth: $("auth"), dashboard: $("dashboard"), eyebrow: $("eyebrow"), title: $("title"),
         intro: $("intro"), form: $("form"), formMeta: $("formMeta"), nameField: $("nameField"),
         passwordField: $("passwordField"), forgot: $("forgot"), notice: $("notice"),
         submit: $("submit"), swap: $("swap"), name: $("name"), email: $("email"),
-        password: $("password"), welcome: $("welcome")
+        password: $("password")
       };
 
       const copy = {
@@ -565,16 +756,104 @@ const page = String.raw`<!doctype html>
         saved = user;
         ui.auth.classList.add("hidden");
         ui.swap.classList.add("hidden");
-        ui.success.classList.add("visible");
-        ui.welcome.textContent = "Welcome, " + user.name + ".";
+        ui.dashboard.classList.add("visible");
+        document.querySelector(".card-shell").classList.add("dashboard-mode");
+        updateUser(user);
+        translate(language);
       };
 
       $("logout").onclick = () => {
-        ui.success.classList.remove("visible");
+        ui.dashboard.classList.remove("visible");
+        document.querySelector(".card-shell").classList.remove("dashboard-mode");
         ui.auth.classList.remove("hidden");
         ui.swap.classList.remove("hidden");
         setView("login");
       };
+
+      const translations = {
+        en: {
+          navHome:"Home", navHistory:"History", navProfile:"Profile", signOut:"Sign out",
+          homeTitle:"Home", homeSub:"Your personal space at a glance.", historyTitle:"History", historySub:"A clear record of recent activity.",
+          profileTitle:"Profile", profileSub:"Your personal account information.", homeEyebrow:"Welcome home",
+          homeHello:"Good to see you, {name}.", homeCopy:"Everything you need is gathered into one calm, private space.",
+          sessions:"Sessions", active:"Active days", security:"Security", protected:"Protected",
+          login:"Successful login", loginSub:"Chrome on Windows", now:"Just now", profileViewed:"Profile viewed",
+          profileViewedSub:"Account information", yesterday:"Yesterday", created:"Account created", createdSub:"Welcome to Shrunh",
+          statusLabel:"Account status", status:"Active & protected", languageLabel:"Language", language:"English (US)"
+        },
+        ja: {
+          navHome:"ホーム", navHistory:"履歴", navProfile:"プロフィール", signOut:"ログアウト",
+          homeTitle:"ホーム", homeSub:"あなたのパーソナルスペース。", historyTitle:"履歴", historySub:"最近のアクティビティ。",
+          profileTitle:"プロフィール", profileSub:"アカウント情報。", homeEyebrow:"おかえりなさい",
+          homeHello:"お会いできて嬉しいです、{name}。", homeCopy:"必要なものを、静かで安全な場所にまとめました。",
+          sessions:"セッション", active:"利用日数", security:"セキュリティ", protected:"保護済み",
+          login:"ログイン成功", loginSub:"Windows の Chrome", now:"たった今", profileViewed:"プロフィールを表示",
+          profileViewedSub:"アカウント情報", yesterday:"昨日", created:"アカウント作成", createdSub:"Shrunhへようこそ",
+          statusLabel:"アカウント状態", status:"有効・保護済み", languageLabel:"言語", language:"日本語"
+        },
+        hi: {
+          navHome:"होम", navHistory:"इतिहास", navProfile:"प्रोफ़ाइल", signOut:"साइन आउट",
+          homeTitle:"होम", homeSub:"आपकी निजी जगह एक नज़र में।", historyTitle:"इतिहास", historySub:"हाल की गतिविधियों का रिकॉर्ड।",
+          profileTitle:"प्रोफ़ाइल", profileSub:"आपकी व्यक्तिगत खाता जानकारी।", homeEyebrow:"घर में स्वागत है",
+          homeHello:"आपसे मिलकर अच्छा लगा, {name}।", homeCopy:"आपकी ज़रूरत की हर चीज़ एक शांत और सुरक्षित जगह पर है।",
+          sessions:"सत्र", active:"सक्रिय दिन", security:"सुरक्षा", protected:"सुरक्षित",
+          login:"सफल लॉगिन", loginSub:"Windows पर Chrome", now:"अभी", profileViewed:"प्रोफ़ाइल देखी",
+          profileViewedSub:"खाता जानकारी", yesterday:"कल", created:"खाता बनाया गया", createdSub:"Shrunh में स्वागत है",
+          statusLabel:"खाता स्थिति", status:"सक्रिय और सुरक्षित", languageLabel:"भाषा", language:"हिन्दी"
+        }
+      };
+
+      const paneTitles = {
+        home: ["homeTitle","homeSub"],
+        history: ["historyTitle","historySub"],
+        profile: ["profileTitle","profileSub"]
+      };
+
+      function updateUser(user) {
+        const initial = (user.name || "R").slice(0,1).toUpperCase();
+        ["miniAvatar","profileAvatar"].forEach(id => $(id).textContent = initial);
+        $("miniName").textContent = user.name;
+        $("profileName").textContent = user.name;
+        $("miniEmail").textContent = user.email;
+        $("profileEmail").textContent = user.email;
+      }
+
+      function currentPane() {
+        return document.querySelector(".nav-button.active")?.dataset.pane || "home";
+      }
+
+      function translate(nextLanguage) {
+        language = nextLanguage;
+        const t = translations[language];
+        const ids = {
+          navHome:"navHome",navHistory:"navHistory",navProfile:"navProfile",signOut:"signOut",
+          homeEyebrow:"homeEyebrow",homeCopy:"homeCopy",sessions:"statSessions",active:"statActive",
+          security:"statSecurity",protected:"protected",login:"historyLogin",loginSub:"historyLoginSub",
+          now:"historyNow",profileViewed:"historyProfile",profileViewedSub:"historyProfileSub",
+          yesterday:"historyYesterday",created:"historyCreated",createdSub:"historyCreatedSub",
+          statusLabel:"profileStatusLabel",status:"profileStatus",languageLabel:"profileLanguageLabel",language:"profileLanguage"
+        };
+        Object.entries(ids).forEach(([key,id]) => $(id).textContent = t[key]);
+        $("homeWelcome").textContent = t.homeHello.replace("{name}", saved?.name || "Rahul");
+        const keys = paneTitles[currentPane()];
+        $("pageTitle").textContent = t[keys[0]];
+        $("pageSub").textContent = t[keys[1]];
+        document.documentElement.lang = language === "ja" ? "ja" : language === "hi" ? "hi" : "en";
+      }
+
+      document.querySelectorAll(".nav-button").forEach(button => button.onclick = () => {
+        document.querySelectorAll(".nav-button").forEach(item => item.classList.remove("active"));
+        document.querySelectorAll(".pane").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        $(button.dataset.pane + "Pane").classList.add("active");
+        translate(language);
+      });
+
+      document.querySelectorAll(".lang").forEach(button => button.onclick = () => {
+        document.querySelectorAll(".lang").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        translate(button.dataset.lang);
+      });
     })();
   </script>
 </body>
