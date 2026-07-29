@@ -5,10 +5,10 @@ await mkdir("dist/server", { recursive: true });
 await mkdir("dist/.openai", { recursive: true });
 
 const source = await readFile("worker.js", "utf8");
-const image = await readFile("app/assets/bridge-login.png");
+const image = await readFile("app/assets/bridge-login.webp");
 const bundled = source.replace(
   "__BRIDGE_DATA_URL__",
-  `data:image/png;base64,${image.toString("base64")}`
+  `data:image/webp;base64,${image.toString("base64")}`
 );
 
 await writeFile("dist/server/index.js", bundled);
