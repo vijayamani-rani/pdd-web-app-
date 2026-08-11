@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="title desc">
+  <title id="title">SignSpeak AI</title>
+  <desc id="desc">A gradient hand paired with a speech waveform and the SignSpeak AI wordmark.</desc>
+  <defs>
+    <linearGradient id="signspeak-gradient" x1="68" y1="222" x2="410" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5436df"/>
+      <stop offset=".48" stop-color="#267ed7"/>
+      <stop offset="1" stop-color="#16c9c2"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(18 12)">
+    <path fill="url(#signspeak-gradient)" d="M92 225c-31 0-54-23-54-54V83c0-12 9-21 21-21s21 9 21 21v51h6V54c0-13 10-23 23-23s23 10 23 23v76h6V39c0-13 10-23 23-23s23 10 23 23v92h6V58c0-13 10-23 23-23s23 10 23 23v92l17-18c9-10 24-11 34-2 11 9 12 26 3 37l-46 51c-5 5-11 7-18 7Z"/>
+    <path fill="#fff" d="M80 136h6V78c0-8-6-14-14-14v12c4 0 8 3 8 8Zm52-6h6V60c0-9-7-16-16-16v12c6 0 10 5 10 10Zm52 1h6V64c0-9-7-16-16-16v12c6 0 10 5 10 10Z" opacity=".94"/>
+    <path d="M252 147h32c11 0 12-38 25-38s17 69 31 69 18-117 34-117 20 86 35 86 18-48 31-48 17 48 31 48h38" fill="none" stroke="url(#signspeak-gradient)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="470" y="185" fill="#142649" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" letter-spacing="-2">SignSpeak AI</text>
+</svg>

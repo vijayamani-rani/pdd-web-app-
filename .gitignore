@@ -1,5 +1,12 @@
-.next
-node_modules
+.next/
+node_modules/
 .env*
 !.env.example
 *.log
+dist/
+__pycache__/
+.firebase/
+firebase-debug.log
+npm-*.log
+preview-*.log
+app-server-*.log
